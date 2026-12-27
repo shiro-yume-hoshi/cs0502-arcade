@@ -1,1 +1,26 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fff7e6"><link rel="stylesheet" href="ui.css"><title>贪吃蛇</title><main class="snake"><header><a href="index.html">‹ 大厅</a><strong>贪吃蛇</strong><span id="best"></span></header><nav><button aria-pressed="true">自己玩</button><button aria-pressed="false">AI 演示</button></nav><aside><span id="points"></span><span id="info"></span></aside><canvas width="900" height="900" aria-label="贪吃蛇"></canvas><div id="pad"><button>←</button><button>↑</button><button>↓</button><button>→</button></div><p id="tip">在棋盘上滑动，或按方向键转弯。</p><footer><button id="pause">暂停</button><button id="reset">重开</button></footer></main><script src="art.js"></script><script src="snake-net.js"></script><script src="play.js"></script></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fff7e6"><link rel="stylesheet" href="ui.css"><title>贪吃蛇</title>
+<style>
+.snake{--key:clamp(44px,6.5dvh,58px)}
+.snake #pad{display:grid;grid-template-areas:". up ." "left hub right" ". down .";grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,var(--key));width:min(75vw,265px);gap:6px 8px;margin:14px auto 0}
+.snake #pad button{height:100%;padding:0;font: bold 27px/1 system-ui;box-shadow:0 3px #27384c}
+.snake #pad button:active{background:#ffa346;box-shadow:none;transform:translateY(3px)}
+#pad button:nth-child(1){grid-area:left}
+#pad button:nth-child(2){grid-area:up}
+#pad button:nth-child(3){grid-area:down}
+#pad button:nth-child(4){grid-area:right}
+#pad:after{content:"";grid-area:hub;place-self:center;width:14px;height:14px;border-radius:50%;background:#279688;border:3px solid #27384c}
+.snake p{margin:10px 0}
+@media (orientation:portrait),(min-height:541px){
+.snake>canvas{max-width:min(92vw,max(200px,calc(100dvh - 286px - 3 * var(--key))))}
+}
+@media(max-height:690px) and (orientation:portrait){
+.snake{padding:5px 0}.snake aside,.snake nav{margin:6px 0}.snake p{font-size:12px;margin:6px 0}
+.snake nav button,.snake header a,.snake footer button{padding:5px 12px}
+.snake>canvas{max-width:min(90vw,calc(100dvh - 350px))}
+}
+@media(orientation:landscape) and (max-height:540px){
+.snake #pad{width:min(100%,230px);margin:0 auto}
+.snake p{display:none}.snake{padding:4px 0;gap:4px}.snake aside,.snake nav{margin:0}
+.snake footer button,.snake nav button{padding:5px 10px}
+}
+</style><main class="snake"><header><a href="index.html">‹ 大厅</a><strong>贪吃蛇</strong><span id="best"></span></header><nav><button aria-pressed="true">自己玩</button><button aria-pressed="false">AI 演示</button></nav><aside><span id="points"></span><span id="info"></span></aside><canvas width="900" height="900" aria-label="贪吃蛇"></canvas><div id="pad"><button aria-label="向左">←</button><button aria-label="向上">↑</button><button aria-label="向下">↓</button><button aria-label="向右">→</button></div><p id="tip">在棋盘上滑动，或按方向键转弯。</p><footer><button id="pause">暂停</button><button id="reset">重开</button></footer></main><script src="art.js"></script><script src="snake-net.js"></script><script src="play.js"></script></html>
