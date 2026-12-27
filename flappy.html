@@ -1,11 +1,56 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fff7e6"><title>云上试飞 · Flappy</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fff7e6"><link rel="icon" href="data:,"><title>云上试飞 · Flappy</title>
 <style>
-*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{margin:0;color:#27384c;background:radial-gradient(#e8dac2 1px,transparent 1px) 0 0/18px 18px,#fff8e9;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:600 15px system-ui,sans-serif;user-select:none;-webkit-user-select:none}main{width:min(94vw,405px);padding:8px 0;text-align:center}header,nav{display:flex;align-items:center;justify-content:space-between}header{margin:0 4px 10px}strong{font-size:21px;letter-spacing:1px}small{color:#a64023;font:bold 13px monospace}button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:12px;padding:9px 4px}nav{border:2px solid #293949;background:#fffdf5;padding:3px;border-radius:16px;margin-bottom:12px}nav button{flex:1}button[aria-pressed=true]{background:#27384c;color:white}canvas{height:min(65vh,154vw,645px);height:min(65dvh,max(235px,calc(100dvh - 203px)),154vw,645px);width:auto;display:block;margin:auto;border-radius:20px;border:3px solid #27384c;box-shadow:0 5px #27384c;cursor:pointer;touch-action:none}footer{display:flex;justify-content:center;gap:20px;align-items:center;margin:12px 0 4px}footer button{border:2px solid #27384c;background:#fffdf5;padding:5px 15px;font-size:14px}p{margin:5px 0;font-size:12px;color:#516471}button:active{transform:translateY(1px)}
-@media(orientation:landscape) and (max-height:540px){main{width:min(96vw,670px);display:grid;grid-template-columns:40% 58%;align-items:center;gap:6px}canvas{height:min(90dvh,65vw);grid-area:1/1/5/2}strong{font-size:16px}footer{gap:8px}footer button{padding:7px}small{display:none}nav,header{margin:0}} </style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#27384c;background:radial-gradient(#e8dac2 1px,transparent 1px) 0 0/18px 18px,#fff8e9;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:600 15px system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+main{width:min(94vw,405px);padding:8px 0;text-align:center}
+header,nav{display:flex;align-items:center;justify-content:space-between}
+header{margin:0 4px 10px}
+strong{font-size:21px;letter-spacing:1px}
+small{color:#a64023;font:bold 13px monospace}
+button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:12px;padding:9px 4px}
+nav{border:2px solid #293949;background:#fffdf5;padding:3px;border-radius:16px;margin-bottom:12px}
+nav button{flex:1;white-space:nowrap}
+button[aria-pressed=true]{background:#27384c;color:white}
+canvas{height:min(65vh,154vw,645px);height:min(65dvh,max(235px,calc(100dvh - 203px)),154vw,645px);width:auto;display:block;margin:auto;border-radius:20px;border:3px solid #27384c;box-shadow:0 5px #27384c;cursor:pointer;touch-action:none}
+body.taiko main{padding:4px 0}
+body.taiko header{margin-bottom:6px}
+body.taiko nav{margin-bottom:8px}
+body.taiko canvas{height:min(62dvh,max(200px,calc(100dvh - 330px)),148vw,610px)}
+.legend{display:none;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:6px 0 0;font-size:12px;color:#42556b}
+body.taiko .legend{display:flex}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{display:inline-block;flex:none}
+.legend .dot{width:11px;height:11px;border-radius:50%;background:#e4472f;border:1.5px solid #fff7e6;box-shadow:0 0 0 1px #b9321f}
+.legend .bar{width:24px;height:10px;border-radius:6px;background:#ffc247;box-shadow:0 0 0 1px #9a6a1f}
+.legend kbd{font:bold 11px system-ui,sans-serif;background:#fffdf5;border:1.5px solid #27384c;border-radius:6px;padding:2px 6px;color:#27384c}
+.runs{display:none;white-space:pre-line;text-align:left;background:#fffdf5;border:1.5px solid #d9c9ad;border-radius:12px;padding:6px 10px;margin:6px 0 0;font-size:11.5px;line-height:1.55;color:#42556b}
+body.taiko .runs{display:block}
+.ref{display:none;margin:4px 2px 0;font-size:11px;line-height:1.45;color:#5b6c7b}
+body.taiko .ref{display:block}
+footer{display:flex;justify-content:center;gap:20px;align-items:center;margin:8px 0 3px}
+footer button{border:2px solid #27384c;background:#fffdf5;padding:5px 14px;font-size:14px}
+p{margin:5px 0;font-size:12px;color:#516471}
+button:active{transform:translateY(1px)}
+@media(hover:none) and (pointer:coarse){.legend .kbd{display:none}}
+@media(orientation:landscape) and (max-height:540px){
+main{width:min(96vw,670px);display:grid;grid-template-columns:40% 58%;align-items:center;align-content:center;gap:3px 6px}
+canvas{height:min(90dvh,65vw);grid-area:1/1/8/2}
+body.taiko canvas{height:min(88dvh,60vw)}
+strong{font-size:16px}small{display:none}
+header,nav,.legend,.runs,.ref,footer,p{grid-column:2;margin:2px 0}
+nav button,footer button{padding:5px 6px}
+.legend{gap:2px 8px;font-size:11px}
+.runs{padding:4px 8px;font-size:10.5px;line-height:1.45}
+.ref{font-size:10px;margin:1px 0}
+footer{gap:8px}
+}
+</style>
 <main><header><a href="index.html" style="text-decoration:none;color:inherit;padding:10px">‹ 大厅</a><strong>云上试飞 <small>FLAPPY</small></strong><span id="best"></span></header>
-<nav><button aria-pressed="true">自己玩</button><button aria-pressed="false">AI 教练</button><button aria-pressed="false">AI 演示</button></nav>
+<nav><button data-m="0" aria-pressed="true">自己玩</button><button data-m="1" aria-pressed="false">太鼓教练</button><button data-m="2" aria-pressed="false">AI 演示</button></nav>
 <canvas width="864" height="1536" aria-label="点击画面或按空格拍翅"></canvas>
+<p class="legend" id="legend"><span><i class="dot"></i>红点：拍一下</span><span><i class="bar"></i>黄条：按住连拍</span><span class="kbd"><kbd>空格</kbd> 或点画面</span></p>
+<p class="runs" id="runs"></p>
+<p class="ref" id="ref">存活时间：起拍准备结束 → 撞管（不含准备拍）</p>
 <footer><button id="pause">暂停</button><span id="hint">轻触画面或按空格</span><button id="reset">重开</button></footer>
-<p>本机保存最高分 · 模型在浏览器内运行</p></main>
+<p>最高分与试玩记录仅保存在本机 · 模型在浏览器内运行</p></main>
 <script src="weights.js"></script><script src="game.js"></script></html>
-
