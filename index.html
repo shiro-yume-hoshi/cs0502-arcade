@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fff7e6"><title>云上试飞 · Flappy</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{margin:0;color:#27384c;background:radial-gradient(#e8dac2 1px,transparent 1px) 0 0/18px 18px,#fff8e9;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:600 15px system-ui,sans-serif;user-select:none;-webkit-user-select:none}main{width:min(94vw,405px);padding:8px 0;text-align:center}header,nav{display:flex;align-items:center;justify-content:space-between}header{margin:0 4px 10px}strong{font-size:21px;letter-spacing:1px}small{color:#a64023;font:bold 13px monospace}button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:12px;padding:9px 4px}nav{border:2px solid #293949;background:#fffdf5;padding:3px;border-radius:16px;margin-bottom:12px}nav button{flex:1}button[aria-pressed=true]{background:#27384c;color:white}canvas{height:min(65vh,154vw,645px);height:min(65dvh,154vw,645px);width:auto;display:block;margin:auto;border-radius:20px;border:3px solid #27384c;box-shadow:0 5px #27384c;cursor:pointer;touch-action:none}footer{display:flex;justify-content:center;gap:20px;align-items:center;margin:12px 0 4px}footer button{border:2px solid #27384c;background:#fffdf5;padding:5px 15px;font-size:14px}p{margin:5px 0;font-size:12px;color:#516471}button:active{transform:translateY(1px)}
+</style>
+<main><header><strong>云上试飞 <small>FLAPPY</small></strong><span id="best"></span></header>
+<nav><button aria-pressed="true">自己玩</button><button aria-pressed="false">AI 教练</button><button aria-pressed="false">AI 演示</button></nav>
+<canvas width="864" height="1536" aria-label="点击画面或按空格拍翅"></canvas>
+<footer><button id="pause">暂停</button><span id="hint">轻触画面或按空格</span><button id="reset">重开</button></footer>
+<p>本机保存最高分 · 模型在浏览器内运行</p></main>
+<script src="weights.js"></script><script src="game.js"></script></html>
